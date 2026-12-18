@@ -1,0 +1,260 @@
+.site-header {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px clamp(22px, 4vw, 64px);
+  background: transparent;
+}
+
+.site-brand {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-family: Poppins, "Segoe UI", Arial, sans-serif;
+  text-decoration: none;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, .35);
+}
+
+.site-brand__logo {
+  display: block;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 auto;
+}
+
+.site-brand__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.site-brand__name {
+  font-size: clamp(11px, .95vw, 14px);
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.site-brand__tagline {
+  font-size: clamp(8px, .58vw, 9px);
+  font-weight: 500;
+  letter-spacing: .04em;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.site-menu-toggle {
+  display: inline-flex;
+  min-height: 44px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, .55);
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(25, 39, 31, .3);
+  font: inherit;
+  font-family: Poppins, "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 650;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, .35);
+  cursor: pointer;
+  transition: background-color .18s ease, border-color .18s ease;
+}
+
+.site-menu-toggle:hover,
+.site-menu-toggle:focus-visible {
+  border-color: #fff;
+  background: rgba(25, 39, 31, .65);
+}
+
+.site-menu-toggle__icon {
+  display: flex;
+  width: 18px;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.site-menu-toggle__icon span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.site-menu {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.nav-dropdown {
+  position: absolute;
+  z-index: 6;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(92vw, 360px);
+  max-height: min(72vh, 560px);
+  padding: clamp(20px, 4vw, 30px);
+  overflow-y: auto;
+  border: 1px solid #e5e8d9;
+  border-radius: 16px;
+  color: #263d2e;
+  background: #fbfaf5;
+  box-shadow: 0 16px 42px rgba(10, 23, 16, .24);
+  animation: nav-dropdown-enter .2s ease-out both;
+}
+
+@keyframes nav-dropdown-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nav-dropdown__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.nav-dropdown__header h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30px;
+  font-weight: 400;
+}
+
+.nav-dropdown__close {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #dfe2d4;
+  border-radius: 50%;
+  color: #334a38;
+  background: transparent;
+  font: inherit;
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.primary-nav__list {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.primary-nav__link {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 8px 13px;
+  border-radius: 10px;
+  color: #334a38;
+  font-family: Poppins, "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: color .18s ease, background-color .18s ease;
+}
+
+.primary-nav__link:hover,
+.primary-nav__link:focus-visible {
+  color: #244333;
+  background: #e9edd9;
+  outline: none;
+}
+
+.site-menu-toggle:focus-visible,
+.nav-dropdown__close:focus-visible {
+  outline: 2px solid #91a05d;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    gap: 8px;
+    padding: 14px 16px;
+  }
+
+  .site-brand {
+    gap: 7px;
+  }
+
+  .site-brand__logo {
+    width: 40px;
+    height: 40px;
+  }
+
+  .site-menu-toggle {
+    min-height: 40px;
+    gap: 8px;
+    padding: 0 12px;
+  }
+
+  .nav-dropdown {
+    border-radius: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .site-brand__logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .site-brand__name {
+    font-size: 10px;
+  }
+
+  .site-brand__tagline {
+    font-size: 7px;
+  }
+
+  .site-menu-toggle {
+    width: 40px;
+    padding: 0;
+  }
+
+  .site-menu-toggle > span:last-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-menu-toggle,
+  .primary-nav__link,
+  .nav-dropdown {
+    transition: none;
+    animation: none;
+  }
+}
